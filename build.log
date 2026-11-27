@@ -1,0 +1,352 @@
+⚠ [3476/3519] Replayed Verified.Algebra
+warning: Verified/Algebra.lean:17:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [3506/3566] Replayed Verified.Analytic
+info: Verified/Analytic.lean:133:0: 'HITW.Analytic.finite_weight_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verified/Analytic.lean:134:0: 'HITW.Analytic.finite_weight_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verified/Analytic.lean:135:0: 'HITW.Analytic.analytic_product_has_fixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verified/Analytic.lean:136:0: 'HITW.Analytic.graph_contradicts_branch' does not depend on any axioms
+info: Verified/Analytic.lean:137:0: 'HITW.Analytic.large_pole_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verified/Analytic.lean:138:0: 'HITW.Analytic.path_has_value_changing_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3582/3617] Built Challenge (6.6s)
+ℹ [3584/3617] Built Verified.Corollary (45s)
+info: Verified/Corollary.lean:18:0: 'HITW.Corollary.degree_one_from_constant_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3585/3617] Built Verified.InitialValue (45s)
+✔ [3586/3617] Built Verified.LinearFrequency (45s)
+✔ [3587/3617] Built Verified.PolynomialZeroCount (45s)
+✔ [3588/3617] Built Verified.ExponentialPolynomialOrder (45s)
+✔ [3589/3617] Built Verified.HigherInitialValue (45s)
+✔ [3590/3617] Built Verified.HigherFrequencies (45s)
+✔ [3591/3617] Built Verified.CharacteristicGrowthOrder (45s)
+✔ [3592/3617] Built Verified.HigherConstruction (45s)
+✔ [3593/3617] Built Verified.Presentation (45s)
+✔ [3594/3617] Built Verified.ZeroCountDivisor (11s)
+✔ [3595/3617] Built Verified.CorollaryStructureExpansion (11s)
+✔ [3596/3617] Built Verified.Coordinates (11s)
+✔ [3597/3617] Built Verified.Twist (11s)
+✔ [3598/3617] Built Verified.PolynomialExponentialCharacteristic (12s)
+✔ [3599/3617] Built Verified.Proposition1_3 (4.7s)
+✔ [3600/3617] Built Verified.PrescribedOrderFormal (5.7s)
+✔ [3601/3617] Built Verified.Degeneration (5.7s)
+✔ [3602/3617] Built Verified.NewtonEdge (6.1s)
+✔ [3603/3617] Built Verified.Proposition5_1 (4.0s)
+✔ [3604/3617] Built Verified.EdgeDegeneration (4.8s)
+✔ [3605/3617] Built Verified.Section3Domains (4.0s)
+✔ [3606/3617] Built Verified.Section3Graphs (4.2s)
+✔ [3607/3617] Built Verified.Section3 (4.4s)
+✔ [3608/3617] Built Verified.CompactNormalization (4.9s)
+✔ [3609/3617] Built Verified.FilledNormalization (4.2s)
+✔ [3610/3617] Built Verified.Theorem1_1 (4.0s)
+✔ [3611/3617] Built Verified.CorollaryProof (4.4s)
+✔ [3612/3617] Built Verified (3.0s)
+ℹ [3614/3617] Built Verify (4.3s)
+info: Verify.lean:13:0: theorem_1_1 : Theorem1_1
+info: Verify.lean:14:0: proposition_1_3 : Proposition1_3
+info: Verify.lean:15:0: proposition_5_1 : Proposition5_1
+info: Verify.lean:18:0: Corollary.corollary_1_2_of_hitw : Corollary.HITWStructure4_16a → Corollary1_2
+info: Verify.lean:19:0: def HITW.Corollary.HITWStructure4_16a : Prop :=
+∀ (f A B : ℂ → ℂ),
+  ExponentialPolynomial f →
+    HITW.Transcendental f →
+      ExponentialPolynomial A →
+        HITW.Transcendental A →
+          Differentiable ℂ B →
+            ValueDistribution.characteristic B ⊤ =o[Filter.atTop] ValueDistribution.characteristic A ⊤ →
+              SolvesSecondOrder f A B →
+                ∃ q,
+                  0 < q ∧
+                    growthOrder f = ↑q ∧
+                      growthOrder A = ↑q ∧
+                        (∃ v, v ≠ 0 ∧ FrequenciesOnRay f q v ∧ FrequenciesOnRay A q (-v)) ∧
+                          (∃ m c w F,
+                              0 < m ∧
+                                c ≠ 0 ∧
+                                  (∀ (j : Fin m), w j ≠ 0) ∧
+                                    Function.Injective w ∧
+                                      (∀ (j : Fin m), F j ≠ 0) ∧
+                                        (∀ (j : Fin m),
+                                            ∃ n P Q,
+                                              normalized P Q ∧ F j = expSum P Q ∧ ∀ (i : Fin n), (Q i).natDegree < q) ∧
+                                          f = fun z => c + ∑ j, F j z * Complex.exp (w j * z ^ q)) ∧
+                            ∃ n P Q, normalized P Q ∧ B = expSum P Q ∧ ∀ (i : Fin n), (Q i).natDegree ≤ q - 1
+info: Verify.lean:22:0: 'HITW.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:23:0: 'HITW.proposition_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:24:0: 'HITW.proposition_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:25:0: 'HITW.Corollary.corollary_1_2_of_hitw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3616/3617] Built Audit (4.5s)
+info: Audit.lean:3:0: 'HITW.Algebra.exponent_span_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:4:0: 'HITW.Algebra.character_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:5:0: 'HITW.Algebra.twist_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:6:0: 'HITW.Algebra.twist_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:7:0: 'HITW.Algebra.twist_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:8:0: 'HITW.Algebra.twist_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:9:0: 'HITW.Algebra.twist_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:10:0: 'HITW.InitialValue.nonzero_solution_deriv_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:11:0: 'HITW.Analytic.finite_weight_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:12:0: 'HITW.Analytic.finite_weight_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:13:0: 'HITW.Analytic.path_has_value_changing_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:14:0: 'HITW.Analytic.large_pole_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'HITW.Analytic.graph_contradicts_branch' does not depend on any axioms
+info: Audit.lean:16:0: 'HITW.Analytic.analytic_product_has_fixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:17:0: 'HITWVerified.normalized_degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'HITWVerified.normalized_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'HITWVerified.factor_common_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:20:0: 'HITWVerified.factor_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:21:0: 'HITWVerified.nonvanishing_factor_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:22:0: 'HITW.Corollary.degree_one_from_constant_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23:0: 'HITW.Higher.coprime_first_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:24:0: 'HITW.Higher.bezout_for_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:25:0: 'HITW.Higher.additional_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:26:0: 'HITW.Higher.derivative_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:27:0: 'HITW.Higher.equation_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:28:0: 'HITW.Independence.derivative_ne_of_normalized_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:29:0: 'HITW.Independence.exp_polynomial_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:30:0: 'HITW.Independence.exp_rational_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:31:0: 'HITW.Presentation.exponentSpan_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:32:0: 'HITW.Evaluation.eval_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:33:0: 'HITW.Evaluation.eval_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:34:0: 'HITW.Evaluation.twist_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:35:0: 'HITW.Evaluation.eval_twist_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:36:0: 'HITW.Evaluation.eval_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:37:0: 'HITW.Evaluation.twist_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:38:0: 'HITW.Evaluation.differentiate_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:39:0: 'HITW.Evaluation.analyticAt_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:40:0: 'HITW.Evaluation.hasDerivAt_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:41:0: 'HITW.Evaluation.deriv_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:42:0: 'HITW.Evaluation.differentiate_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:43:0: 'HITW.Evaluation.eval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:44:0: 'HITW.Evaluation.eval_twist_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:45:0: 'HITW.Evaluation.solvesSecondOrder_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:46:0: 'HITW.Evaluation.eval_twist_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:47:0: 'HITW.InitialValue.zero_of_zero_initial_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:48:0: 'HITW.InitialValue.unique_of_equal_initial_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:49:0: 'HITW.InitialValue.simple_zero_of_secondOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:50:0: 'HITW.Evaluation.simple_zeros_of_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:51:0: 'HITW.Presentation.simple_zeros_of_expSum_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:52:0: 'HITW.Presentation.eval_formalSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:53:0: 'HITW.Coordinates.exponentSpan_finite_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:54:0: 'HITW.Coordinates.exponentSpan_has_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:55:0: 'HITW.Coordinates.coeffLinear_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:56:0: 'HITW.EdgeChoice.exists_exposed_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:57:0: 'HITW.EdgeChoice.convexHull_minimum_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:58:0: 'HITW.EdgeChoice.support_le_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:59:0: 'HITW.EdgeChoice.exposes_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:60:0: 'HITW.Primitive.intDot_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:61:0: 'HITW.Primitive.exists_primitive_direction_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:62:0: 'HITW.Primitive.exists_primitive_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:63:0: 'HITW.Primitive.lattice_point_on_segment_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:64:0: 'HITW.Primitive.exists_intDot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:65:0: 'HITW.Primitive.lattice_point_on_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:66:0: 'HITW.IntegralSupport.exists_integral_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:67:0: 'HITW.IntegralSupport.linear_form_eq_dotProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:68:0: 'HITW.IntegralSupport.exists_integral_support_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:69:0: 'HITW.IntegralSupport.exists_real_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:70:0: 'HITW.NewtonEdge.exists_newton_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:71:0: 'HITW.Degeneration.family_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:72:0: 'HITW.Degeneration.family_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:73:0: 'HITW.Degeneration.analyticAt_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:74:0: 'HITW.Degeneration.family_eq_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:75:0: 'HITW.Degeneration.family_simple_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:76:0: 'HITW.Degeneration.edgePolynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:77:0: 'HITW.Degeneration.edge_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:78:0: 'HITW.NewtonEdge.Data.step_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:79:0: 'HITW.NewtonEdge.Data.polynomial_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:80:0: 'HITW.NewtonEdge.Data.polynomial_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:81:0: 'HITW.NewtonEdge.Data.limit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:82:0: 'HITW.NewtonEdge.Data.limit_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:83:0: 'HITW.NewtonEdge.Data.limit_slice_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:84:0: 'HITW.NewtonEdge.exists_edge_degeneration' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:85:0: 'HITW.Presentation.exists_edge_degeneration_of_expSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:86:0: 'HITW.Section3.not_localGraphs_of_repeated_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:87:0: 'HITW.Ramification.exists_local_power_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:88:0: 'HITW.Ramification.exists_distinct_preimages_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:89:0: 'HITW.Ramification.analyticOrderAt_sub_eq_logDeriv_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:90:0: 'HITW.Ramification.exists_ramified_edge_germ_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:91:0: 'HITW.Ramification.branch_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:92:0: 'HITW.Ramification.not_localGraphs_of_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:93:0: 'HITW.Ramification.meromorphicOrderAt_polynomial_of_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:94:0: 'HITW.Ramification.meromorphicOrderAt_differential_of_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:95:0: 'HITW.Ramification.meromorphicOrderAt_differential_of_x_zero_or_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:96:0: 'HITW.Ramification.branch_of_meromorphic_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:97:0: 'HITW.Ramification.exists_branch_of_divisor_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:98:0: 'HITW.Section3.branch_of_constant_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:99:0: 'HITW.Section3.exists_algebraic_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:100:0: 'HITW.Section3.exists_root_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:101:0: 'HITW.Section3.slice_tendstoLocallyUniformly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:102:0: 'HITW.SimpleCover.implicit_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:103:0: 'HITW.SimpleCover.root_projection_covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:104:0: 'HITW.SimpleCover.deriv_ne_zero_of_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:105:0: 'HITW.SimpleCover.simple_zeros_global_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:106:0: 'HITW.RootGraphs.eventually_exists_zero_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:107:0: 'HITW.RootGraphs.bounded_montel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:108:0: 'HITW.RootGraphs.covers_zeros_of_pointwise_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:109:0: 'HITW.RootGraphs.exists_limit_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:110:0: 'HITW.Section3.localGraphs_of_simple_perturbations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:111:0: 'HITW.Section3.branch_of_algebraic_differential_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:112:0: 'HITW.Section3.localGraphs_of_edge_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:113:0: 'HITW.Section3.no_branch_of_edge_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:114:0: 'HITW.Section3.no_constant_root_of_edge_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:115:0: 'HITW.Section3.exponent_difference_bound_of_divisor_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:116:0: 'HITW.RegularAlgebraicCover.coeff_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:117:0: 'HITW.RegularAlgebraicCover.exists_regular_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:118:0: 'HITW.RegularAlgebraicCover.analyticAt_fiber_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:119:0: 'HITW.RegularAlgebraicCover.regular_root_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:120:0: 'HITW.RegularAlgebraicCover.exists_regular_sheet_enumerations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:121:0: 'HITW.RegularAlgebraicCover.exists_regular_root_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:122:0: 'HITW.ReciprocalDifferential.meromorphic_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:123:0: 'HITW.ReciprocalDifferential.meromorphic_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:124:0: 'HITW.ReciprocalDifferential.order_ratio_of_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:125:0: 'HITW.ReciprocalDifferential.order_ratio_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:126:0: 'HITW.ReciprocalDifferential.ratio_eq_of_analytic_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:127:0: 'HITW.ReciprocalDifferential.eq_const_of_compact_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:128:0: 'HITW.ReciprocalDifferential.glue_of_dense_regular_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:129:0: 'HITW.ReciprocalDifferential.exists_branch_of_compact_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:130:0: 'HITW.ReciprocalDifferential.exists_branch_of_compact_regular_locus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:131:0: 'HITW.RationalBranch.branch_of_rational_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:132:0: 'HITW.RationalBranch.branch_of_ratFunc_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:133:0: 'HITW.RationalBranch.branch_of_linear_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:134:0: 'HITW.Section3.branch_of_compact_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:135:0: 'HITW.Section3.exponent_difference_bound_of_compact_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:136:0: 'HITW.Section3.no_rational_root_of_edge_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:137:0: 'HITW.Section3.exists_common_period_for_finite_cover_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:138:0: 'HITW.Section3.exists_minimal_period_for_finite_cover_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:139:0: 'HITW.Section3.exists_lift_after_power_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:140:0: 'HITW.Section3.exists_primitive_punctured_disk_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:141:0: 'HITW.Section3.exists_finite_primitive_punctured_disk_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:142:0: 'HITW.RationalBranch.branch_of_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:143:0: 'HITW.Section3.exponent_difference_bound_two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:144:0: 'HITW.RegularAlgebraicCover.meromorphicAt_of_monic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:145:0: 'HITW.RegularAlgebraicCover.analyticAt_root_of_continuous_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:146:0: 'HITW.RegularAlgebraicCover.meromorphicAt_of_rational_fiber_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:147:0: 'HITW.RegularAlgebraicCover.exists_finite_mero_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:148:0: 'HITW.RegularAlgebraicCover.exists_finite_mero_charts_of_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:149:0: 'HITW.Section3.pathConnectedSpace_puncturedUnitDisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:150:0: 'HITW.Section3.isClopen_primitive_chart_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:151:0: 'HITW.ReciprocalDifferential.order_ratio_nonnegative_of_no_finite_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:152:0: 'HITW.RegularAlgebraicCover.meromorphic_root_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:153:0: 'HITW.RegularAlgebraicCover.exists_finite_chart_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:154:0: 'HITW.RegularAlgebraicCover.exists_infinity_chart_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:155:0: 'HITW.RegularAlgebraicCover.exists_regular_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:156:0: 'HITW.RegularCoverCompact.isCompact_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:157:0: 'TauCeti.PunctureFilling.isOpenEmbedding_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:158:0: 'TauCeti.PunctureFilling.isOpenEmbedding_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:159:0: 'TauCeti.PunctureFilling.denseRange_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:160:0: 'TauCeti.PunctureFilling.t2Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:161:0: 'TauCeti.PunctureFilling.compactSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:162:0: 'HITW.FilledChartFilters.param_map_nhds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:163:0: 'HITW.FilledChartFilters.param_map_punctured_nhds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:164:0: 'HITW.FilledChartFilters.centerParam_apply_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:165:0: 'HITW.FilledChartFilters.centerParam_map_nhds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:166:0: 'HITW.FilledChartFilters.centerParam_map_punctured_nhds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:167:0: 'HITW.FilledChartFilters.locallyConnectedSpace_of_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:168:0: 'HITW.FilledChartFilters.dense_regular_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:169:0: 'HITW.PunctureCompactCore.exists_uniform_power_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:170:0: 'HITW.PunctureCompactCore.norm_lt_of_power_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:171:0: 'HITW.PunctureCompactCore.compactSpace_of_preimage_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:172:0: 'HITW.RegularAlgebraicCover.reciprocal_power_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:173:0: 'HITW.RegularAlgebraicCover.finite_power_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:174:0: 'HITW.RegularAlgebraicCover.reciprocal_power_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:175:0: 'HITW.RegularAlgebraicCover.punctured_root_chart_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:176:0: 'HITW.RegularAlgebraicCover.ratio_on_punctured_root_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:177:0: 'HITW.RegularAlgebraicCover.exists_algebraic_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:178:0: 'HITW.RegularAlgebraicCover.AlgebraicEnds.base_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:179:0: 'HITW.RegularAlgebraicCover.AlgebraicEnds.t2Space_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:180:0: 'HITW.RegularAlgebraicCover.AlgebraicEnds.compactSpace_filling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:181:0: 'HITW.RegularAlgebraicCover.exists_regular_ratio_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:182:0: 'HITW.ReciprocalDifferential.eventually_eq_const_on_compact_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:183:0: 'HITW.RegularAlgebraicCover.compactNormalizedCharts_of_algebraic_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:184:0: 'HITW.RegularAlgebraicCover.exists_compact_normalized_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:185:0: 'HITW.Section3.exponent_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:186:0: 'AnalyticOnNhd.sum_divisor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:187:0: 'HITW.exists_linear_frequency_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:188:0: 'HITW.zeroCount_mul_of_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:189:0: 'HITW.linear_frequency_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:190:0: 'HITW.analyticAt_linear_frequency_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:191:0: 'HITW.zeroCount_eq_divisor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:192:0: 'HITW.zeroCount_eq_int_divisor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:193:0: 'HITW.JensenLinearBound.divisor_mass_le_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:194:0: 'HITW.analyticOrderNatAt_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:195:0: 'HITW.zeroCount_polynomial_mul_exp_le_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:196:0: 'HITW.linearZeroCount_polynomial_mul_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:197:0: 'HITW.linearZeroCount_of_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:198:0: 'HITW.linearZeroCount_of_exponent_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:199:0: 'HITW.zeroCount_expSum_one_le_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:200:0: 'HITW.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:201:0: 'HITW.Corollary.HITWStructure4_16a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:202:0: 'HITW.Corollary.exists_normalized_of_structural_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:203:0: 'HITW.normalized_exponent_eq_zero_of_natDegree_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:204:0: 'HITW.polynomialFunction_expSum_of_natDegree_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:205:0: 'HITW.Corollary.corollary_1_2_of_hitw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:206:0: 'HITW.HigherInitialValue.analyticOrderAt_lt_of_solvesOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:207:0: 'HITW.HigherInitialValue.zero_of_zero_initial_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:208:0: 'HITW.HigherInitialValue.unique_of_equal_initial_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:209:0: 'HITW.ExponentRestriction.inclusion_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:210:0: 'HITW.ExponentRestriction.restrict_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:211:0: 'HITW.ExponentRestriction.restrict_single_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:212:0: 'HITW.ExponentRestriction.restrict_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:213:0: 'HITW.ExponentRestriction.inclusion_restrict_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:214:0: 'HITW.ExponentRestriction.restrict_mul_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:215:0: 'HITW.ExponentRestriction.differentiate_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:216:0: 'HITW.ExponentRestriction.iterate_differentiate_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:217:0: 'HITW.ExponentRestriction.eval_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:218:0: 'HITW.Evaluation.eval_iterate_differentiate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:219:0: 'HITW.Evaluation.iterate_differentiate_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:220:0: 'HITW.Evaluation.exponentialPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:221:0: 'HITW.Evaluation.solvesOrder_eval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:222:0: 'HITW.Evaluation.algebra_point_eq_twisted_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:223:0: 'HITW.PrescribedOrder.exponentGroup_le_allExponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:224:0: 'HITW.PrescribedOrder.eval_formalSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:225:0: 'HITW.PrescribedOrder.eval_twist_formalSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:226:0: 'HITW.exists_bezout_of_no_common_algebra_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:227:0: 'HITW.PrescribedOrder.project_equation_to_exponent_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:228:0: 'HITW.PrescribedOrder.twist_order_bound_of_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:229:0: 'HITW.PrescribedOrder.equation_of_twist_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:230:0: 'HITW.proposition_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:231:0: 'HITW.HigherConstruction.prescribedExponent_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:232:0: 'HITW.HigherConstruction.prescribedExponent_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:233:0: 'HITW.HigherConstruction.prescribedExponent_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:234:0: 'HITW.HigherConstruction.prescribedExponent_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:235:0: 'HITW.HigherConstruction.derivativeMultiplier_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:236:0: 'HITW.HigherConstruction.derivativeMultiplier_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:237:0: 'HITW.HigherConstruction.iteratedDeriv_one_add_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:238:0: 'HITW.HigherConstruction.exists_prescribed_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:239:0: 'HITW.Higher.exponentialPolynomial_of_polynomialFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:240:0: 'HITW.Higher.polynomial_add_exp_frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:241:0: 'HITW.FrequenciesOnRay.exponentialPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:242:0: 'HITW.characteristic_eq_circleAverage_of_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:243:0: 'HITW.characteristic_polynomial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:244:0: 'HITW.characteristic_polynomial_add_log_two_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:245:0: 'HITW.exists_characteristic_bounds_polynomial_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:246:0: 'HITW.exists_characteristic_exp_polynomial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:247:0: 'HITW.growthOrder_eq_of_characteristic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:248:0: 'HITW.HigherConstruction.growthOrder_polynomial_add_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:249:0: 'HITW.proposition_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3617 jobs).

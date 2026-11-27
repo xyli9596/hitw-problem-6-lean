@@ -1,0 +1,33 @@
+theorem_1_1 : Theorem1_1
+proposition_1_3 : Proposition1_3
+proposition_5_1 : Proposition5_1
+Corollary.corollary_1_2_of_hitw : Corollary.HITWStructure4_16a → Corollary1_2
+def HITW.Corollary.HITWStructure4_16a : Prop :=
+∀ (f A B : ℂ → ℂ),
+  ExponentialPolynomial f →
+    HITW.Transcendental f →
+      ExponentialPolynomial A →
+        HITW.Transcendental A →
+          Differentiable ℂ B →
+            ValueDistribution.characteristic B ⊤ =o[Filter.atTop] ValueDistribution.characteristic A ⊤ →
+              SolvesSecondOrder f A B →
+                ∃ q,
+                  0 < q ∧
+                    growthOrder f = ↑q ∧
+                      growthOrder A = ↑q ∧
+                        (∃ v, v ≠ 0 ∧ FrequenciesOnRay f q v ∧ FrequenciesOnRay A q (-v)) ∧
+                          (∃ m c w F,
+                              0 < m ∧
+                                c ≠ 0 ∧
+                                  (∀ (j : Fin m), w j ≠ 0) ∧
+                                    Function.Injective w ∧
+                                      (∀ (j : Fin m), F j ≠ 0) ∧
+                                        (∀ (j : Fin m),
+                                            ∃ n P Q,
+                                              normalized P Q ∧ F j = expSum P Q ∧ ∀ (i : Fin n), (Q i).natDegree < q) ∧
+                                          f = fun z => c + ∑ j, F j z * Complex.exp (w j * z ^ q)) ∧
+                            ∃ n P Q, normalized P Q ∧ B = expSum P Q ∧ ∀ (i : Fin n), (Q i).natDegree ≤ q - 1
+'HITW.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HITW.proposition_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HITW.proposition_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HITW.Corollary.corollary_1_2_of_hitw' depends on axioms: [propext, Classical.choice, Quot.sound]
