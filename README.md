@@ -1,6 +1,6 @@
 # Lean 4 supplement for HITW Problem 6
 
-This supplement accompanies Xing-Yu Li's manuscript *Torus actions and duality for exponential polynomial solutions of linear differential equations*. The A4 manuscript SHA-256 is `e23272fbe042adc6c2365899a99d54463d61710ba8ad957f40aa6622fb621a08` for `main.tex` and `d9652c9c5c0b0bb007aff782f1243ff40541b7d573423a42615f310e4426edb9` for `main.pdf`.
+This supplement accompanies Xing-Yu Li's manuscript *Torus actions and duality for exponential polynomial solutions of linear differential equations*. The preprint is available as [arXiv:2611.38319](https://arxiv.org/abs/2611.38319). The A4 manuscript SHA-256 is `e23272fbe042adc6c2365899a99d54463d61710ba8ad957f40aa6622fb621a08` for `main.tex` and `d9652c9c5c0b0bb007aff782f1243ff40541b7d573423a42615f310e4426edb9` for `main.pdf`.
 
 `Challenge.lean` states the four results and `Verify.lean` shows their checked types. Lean verifies the statements of Theorem 1.1 and Propositions 1.3 and 5.1. The verification of Corollary 1.2 takes the cited HITW structure theorem as an explicit hypothesis. The proof of Theorem 1.1 uses alternative arguments at several steps, including Jensen's formula for the `O(r)` zero bound. The sharper asymptotic formula cited in the manuscript is outside the scope of this formalisation.
 
